@@ -14,9 +14,10 @@ const __dirname = path.dirname(__filename);
 
 async function start() {
   const { app, server } = createGameServer();
-  const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+  const PORT = Number(process.env.PORT ?? 3000);
+  const production = process.env.NODE_ENV === 'production' || process.argv.includes('--production');
 
-  if (process.env.NODE_ENV === 'production') {
+  if (production) {
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
