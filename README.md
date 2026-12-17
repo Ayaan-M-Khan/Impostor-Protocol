@@ -1,8 +1,8 @@
 # Impostor Protocol
 
-The project version is in [package.json](package.json).
-
 A 3D social deduction game prototype with private lobbies, configurable matches, and bots that can fill empty seats. The server manages movement, tasks, meetings, and votes.
+
+[Source release v0.1.0](https://github.com/Ayaan-M-Khan/Impostor-Protocol/releases/tag/v0.1.0) · [Package metadata](package.json)
 
 ## Run locally
 
@@ -27,4 +27,9 @@ bun run test:mp
 
 ## Production
 
-Run `bun run build` followed by `bun run start`. Set `PORT` to use a port other than 3000.
+```sh
+bun run build
+bun run start
+```
+
+Set `PORT` to use a port other than 3000.
