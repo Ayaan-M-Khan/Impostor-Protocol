@@ -8,7 +8,7 @@ Run from the root unless noted. These worked when this file was written, except 
 
 | What | Command | Notes |
 |---|---|---|
-| Install | `bun install --no-save` | See the lock file rule below |
+| Install | `bun install --frozen-lockfile` |  |
 | Run | `bun run dev` | `http://localhost:3000`, or set `PORT` |
 | Type check | `bun run lint` |  |
 | Build | `bun run build` |  |
@@ -31,6 +31,6 @@ Run from the root unless noted. These worked when this file was written, except 
 
 - The server decides movement, tasks, meetings and votes. Never trust a value from the client; check it on the server.
 - Changing something in `shared/` changes both sides. Run the map check after touching the map, and the multiplayer test after touching the server.
-- `bun install --frozen-lockfile`, which the README gives, fails: `bun.lock` is older than `package.json` (`esbuild`). Use `--no-save` until the lock file is updated in a change of its own.
+- After changing a dependency in `package.json`, run `bun install` and commit `bun.lock` with it, or the install command above fails.
 - `.env.example` lists `GEMINI_API_KEY`, but no code reads it. The game runs without any keys.
 - The version is in `package.json`, and the README links to that release. Change both together, and only for a release.
